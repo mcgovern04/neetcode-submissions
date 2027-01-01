@@ -1,0 +1,29 @@
+class Solution:
+    def isPalindrome(self, s: str) -> bool:
+        
+        s = s.replace(" ", "")
+        s = s.replace("?", "")
+        s = s.replace("!", "")
+        s = s.replace(".", "")
+        s = s.replace(",", "")
+        s = s.replace("'", "")
+        s = s.replace(":", "")
+        s = s.replace(";", "")
+        s = s.replace("[", "")
+        s = s.replace("]", "")
+        s = s.lower()
+
+        s_length = len(s)
+
+        i = 0
+        j = len(s) - 1
+        result = True
+
+        while i < j:
+            if s[i] != s[j]:
+                result = False
+                break
+            i += 1
+            j -= 1
+
+        return result
